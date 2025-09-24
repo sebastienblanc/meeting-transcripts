@@ -1,0 +1,52 @@
+{
+  "from": "scm.blanc@gmail.com",
+  "to": [
+    "other@other.com",
+    "other1@other.com",
+    "other2@other.com"
+  ],
+  "subject": "Meeting Summary – New Feature Discussion for Retail Product",
+  "transcript": [
+    {
+      "speaker": "Sebastien (scm.blanc@gmail.com)",
+      "message": "Thanks everyone for joining. Today we’ll focus on the “Smart Recommendations” feature for our retail platform. The objective is to drive upsell by suggesting complementary items based on browsing and purchase history."
+    },
+    {
+      "speaker": "Alice (other@other.com)",
+      "message": "From the backend perspective, we’ll need a new service endpoint. Right now, our product catalog API isn’t optimized for recommendation queries. I think we should build a small recommendation service that plugs into the existing API gateway."
+    },
+    {
+      "speaker": "John (other1@other.com)",
+      "message": "That makes sense. On the UI side, I need to know what kind of data you’ll provide. Will it just be product IDs with ranking, or do you plan to include metadata like confidence scores and categories?"
+    },
+    {
+      "speaker": "Alice (other@other.com)",
+      "message": "Initially, just product IDs should be enough. But including a confidence score will help us experiment with tuning the UI – for example, we could hide low-confidence suggestions."
+    },
+    {
+      "speaker": "Maria (other2@other.com)",
+      "message": "I want to flag something early: data privacy. Using purchase history for recommendations is fine, but we need explicit consent if we start tracking browsing. We should add a consent toggle in the account settings page."
+    },
+    {
+      "speaker": "Sebastien (scm.blanc@gmail.com)",
+      "message": "Good point, Maria. We’ll keep the MVP focused on purchase history only, then expand once legal gives us the green light."
+    },
+    {
+      "speaker": "John (other1@other.com)",
+      "message": "I’d also like to test different placements. A carousel on the product page is obvious, but we could also test inline recommendations in the cart flow. We need A/B testing support for that."
+    },
+    {
+      "speaker": "Alice (other@other.com)",
+      "message": "That means I’ll need to add a flag in the payload so frontend knows which placement variant to render. I can add that as part of the service response."
+    },
+    {
+      "speaker": "Sebastien (scm.blanc@gmail.com)",
+      "message": "Excellent. Let’s plan for at least two variants in the first prototype: product page carousel and cart page sidebar."
+    },
+    {
+      "speaker": "Maria (other2@other.com)",
+      "message": "Don’t forget about performance monitoring. If recommendations take longer than 200ms, it will impact conversions."
+    },
+    {
+      "speaker": "Alice (other@other.com)",
+      "messa
