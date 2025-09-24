@@ -1,0 +1,33 @@
+Sebastien (scm.blanc@gmail.com
+): Thanks everyone for joining. Today we’ll focus on the “Smart Recommendations” feature for our retail platform. The objective is to drive upsell by suggesting complementary items based on browsing and purchase history.
+
+Alice (other@other.com
+): From the backend perspective, we’ll need a new service endpoint. Right now, our product catalog API isn’t optimized for recommendation queries. I think we should build a small recommendation service that plugs into the existing API gateway.
+
+John (other1@other.com
+): That makes sense. On the UI side, I need to know what kind of data you’ll provide. Will it just be product IDs with ranking, or do you plan to include metadata like confidence scores and categories?
+
+Alice: Initially, just product IDs should be enough. But including a confidence score will help us experiment with tuning the UI – for example, we could hide low-confidence suggestions.
+
+Maria (other2@other.com
+): I want to flag something early: data privacy. Using purchase history for recommendations is fine, but we need explicit consent if we start tracking browsing. We should add a consent toggle in the account settings page.
+
+Sebastien: Good point, Maria. We’ll keep the MVP focused on purchase history only, then expand once legal gives us the green light.
+
+John: I’d also like to test different placements. A carousel on the product page is obvious, but we could also test inline recommendations in the cart flow. We need A/B testing support for that.
+
+Alice: That means I’ll need to add a flag in the payload so frontend knows which placement variant to render. I can add that as part of the service response.
+
+Sebastien: Excellent. Let’s plan for at least two variants in the first prototype: product page carousel and cart page sidebar.
+
+Maria: Don’t forget about performance monitoring. If recommendations take longer than 200ms, it will impact conversions.
+
+Alice: Agreed. I’ll set up performance benchmarks as soon as the first service is running. For the prototype, I’ll mock the data so John has something to test with while we refine the algorithm.
+
+John: That’s perfect. With mock data, I can start working on the UI without waiting for the full backend. I’ll need some design support, though. I’ll sync with UX to get mockups for both placements.
+
+Sebastien: Great. Let’s aim for a working prototype demo in three weeks. Between now and then, we should align weekly to unblock each other.
+
+Maria: One more thing – user feedback. We should add a small “Not relevant” button to each recommendation. That will help us collect signals to improve the model later.
+
+Alice: That’s a great idea. For now, I’ll log those events into our analytics system, even if we don’t process them immediately.
